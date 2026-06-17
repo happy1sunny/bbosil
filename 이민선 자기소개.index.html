@@ -1,0 +1,292 @@
+!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyberpunk Profile Dashboard</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #05060a;
+  color: #d7f9ff;
+  overflow-x: hidden;
+}
+
+/* ===== BACKGROUND ===== */
+.bg-grid {
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(rgba(0,200,255,0.08) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(0,200,255,0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: rotate(10deg);
+  animation: move 18s linear infinite;
+}
+
+@keyframes move {
+  from { transform: translate(0,0) rotate(10deg); }
+  to { transform: translate(-60px,-60px) rotate(10deg); }
+}
+
+.glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,200,255,0.25), transparent 60%);
+  top: 10%;
+  left: 20%;
+  filter: blur(80px);
+}
+
+.glow2 {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,80,255,0.2), transparent 60%);
+  bottom: 0;
+  right: 0;
+  filter: blur(90px);
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  display: flex;
+  height: 100vh;
+  position: relative;
+}
+
+/* LEFT */
+.left {
+  width: 30%;
+  padding: 25px;
+}
+
+.card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(0,200,255,0.25);
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 0 20px rgba(0,200,255,0.05);
+}
+
+.avatar {
+  height: 180px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #00d9ff, #0033ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+/* RIGHT */
+.right {
+  width: 70%;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+.title {
+  color: #00d9ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+/* LIKE BUTTON */
+.likeBox {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+button {
+  background: rgba(0,200,255,0.1);
+  border: 1px solid #00d9ff;
+  color: #d7f9ff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  box-shadow: 0 0 10px #00d9ff;
+}
+
+/* COMMENTS */
+textarea, input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1px solid #00d9ff;
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+}
+
+.comment {
+  padding: 10px;
+  border: 1px solid rgba(0,200,255,0.2);
+  border-radius: 10px;
+  margin-top: 10px;
+  background: rgba(255,255,255,0.02);
+}
+
+/* SCAN LINE */
+.scan {
+  position: fixed;
+  width: 100%;
+  height: 2px;
+  background: rgba(0,200,255,0.2);
+  top: 0;
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+  from { top: 0; }
+  to { top: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-grid"></div>
+<div class="glow"></div>
+<div class="glow2"></div>
+<div class="scan"></div>
+
+<div class="container">
+
+  <!-- LEFT PROFILE -->
+  <div class="left">
+
+    <div class="card avatar">LM</div>
+
+    <div class="card">
+      <div class="title">이름</div>
+      이민선
+    </div>
+
+    <div class="card">
+      <div class="title">나를 표현하는 한 문장</div>
+      뽀실
+    </div>
+
+    <div class="card">
+      <div class="title">관심 분야</div>
+      게임, 음악
+    </div>
+
+    <div class="card">
+      <div class="title">취미</div>
+      게임, 그림, 애니 보기
+    </div>
+
+    <div class="card">
+      <div class="title">좋아하는 것</div>
+      게임
+    </div>
+
+    <div class="card">
+      <div class="title">잘하는 것</div>
+      음악
+    </div>
+
+  </div>
+
+  <!-- RIGHT DASHBOARD -->
+  <div class="right">
+
+    <div class="card">
+      <div class="title">GOAL</div>
+      게임 24시간 내내 해보기
+    </div>
+
+    <div class="card">
+      <div class="title">FUTURE</div>
+      원하는 과 합격하기
+    </div>
+
+    <!-- LIKE SYSTEM -->
+    <div class="card">
+      <div class="title">VISITOR LIKE SYSTEM</div>
+
+      <div class="likeBox">
+        <button onclick="like()">❤️ LIKE</button>
+        <span id="likeCount">0</span>
+      </div>
+    </div>
+
+    <!-- COMMENT SYSTEM -->
+    <div class="card">
+      <div class="title">COMMENTS</div>
+
+      <input id="name" placeholder="닉네임"/>
+      <textarea id="comment" placeholder="댓글 입력"></textarea>
+      <button onclick="addComment()">등록</button>
+
+      <div id="commentList"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* =====================
+   LIKE SYSTEM
+===================== */
+let likes = localStorage.getItem("likes") || 0;
+document.getElementById("likeCount").innerText = likes;
+
+function like(){
+  likes++;
+  localStorage.setItem("likes", likes);
+  document.getElementById("likeCount").innerText = likes;
+}
+
+/* =====================
+   COMMENT SYSTEM
+===================== */
+let comments = JSON.parse(localStorage.getItem("comments") || "[]");
+
+function render(){
+  const list = document.getElementById("commentList");
+  list.innerHTML = "";
+
+  comments.forEach(c => {
+    const div = document.createElement("div");
+    div.className = "comment";
+    div.innerHTML = `<b>${c.name}</b><br>${c.text}`;
+    list.appendChild(div);
+  });
+}
+
+function addComment(){
+  const name = document.getElementById("name").value || "익명";
+  const text = document.getElementById("comment").value;
+
+  if(!text) return;
+
+  comments.push({name, text});
+  localStorage.setItem("comments", JSON.stringify(comments));
+
+  document.getElementById("comment").value = "";
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
